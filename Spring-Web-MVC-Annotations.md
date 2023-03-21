@@ -86,3 +86,85 @@ public class MyController {
 3. @GetMapping with produces
 4. In real-time projects how we use it
 
+# MyController
+```java
+package net.javaguides.springboot.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+public class MyController {
+
+    @RequestMapping("/hello-world")
+   // @ResponseBody
+    public String helloWorld(){
+        return "Hello World!";
+    }
+
+//    @RequestMapping(value = {"/json", "/map"}, method = RequestMethod.GET)
+//    //@ResponseBody
+//    public Student getStudent(){
+//        Student student = new Student();
+//        student.setId(1);
+//        student.setFirstName("Ramesh");
+//        student.setLastName("Fadatare");
+//        return student;
+//    }
+
+//    @RequestMapping(value = "/student",
+//            method = RequestMethod.GET,
+//            headers = "name=ramesh"
+//    )
+//    //@ResponseBody
+//    public Student getStudent(){
+//        Student student = new Student();
+//        student.setId(1);
+//        student.setFirstName("Ramesh");
+//        student.setLastName("Fadatare");
+//        return student;
+//    }
+
+    //@RequestMapping(value = "/student", method = RequestMethod.GET)
+    @GetMapping(value = {"students", "default"},
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    //@ResponseBody
+    public Student getStudent(){
+        Student student = new Student();
+        student.setId(1);
+        student.setFirstName("Ramesh");
+        student.setLastName("Fadatare");
+        return student;
+    }
+
+    @PostMapping(value = "/students", consumes = { MediaType.APPLICATION_JSON_VALUE})
+    public ResponseEntity<Student> saveStudent(@RequestBody Student student){
+        System.out.println(student.toString());
+        return new ResponseEntity<>(student, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/students/{id}")
+    public Student updateStudent(
+            @PathVariable int id,
+            @RequestBody Student student){
+        student.setId(id);
+        System.out.println(student.toString());
+        return student;
+    }
+
+    @DeleteMapping("/students/{id}")
+    public String deleteStudent(@PathVariable String id){
+        System.out.println(id);
+        return "Student deleted successfully!";
+    }
+}
+```
+
